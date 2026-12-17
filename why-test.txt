@@ -1,0 +1,5 @@
+1. The Process of writting tests may help you catch bugs you wouldn't have thought of
+
+2. It saves time to run the test instead of manually checking to see if we broke anything when we add a new feature
+
+3. Tests are like documentation others can run especially when working in a team.
