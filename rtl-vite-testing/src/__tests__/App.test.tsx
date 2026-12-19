@@ -1,30 +1,46 @@
-// import { render, screen } from "@testing-library/react";
-// import App from "../App";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import App from "../App";
 
-// describe("Home", () => {
-//   it("should have Documentation text", () => {
-//     render(<App />); // ARRANGE
+describe("App", () => {
+  it("should add a todo", async () => {
+    render(<App />); //Arrange
 
-//     const myElem = screen.getByText("Documentation"); // ACT
+    //Act
+    const input = screen.getByPlaceholderText("New Todo");
+    await userEvent.type(input, "Hello");
 
-//     expect(myElem).toBeInTheDocument(); // ASSERT
-//   });
+    //Act
+    const button = screen.getByRole("button", {
+      name: "Submit",
+    });
+    await userEvent.click(button);
+    const todoItem = await screen.findByText("Hello");
 
-//   it("should have the text 'github'", () => {
-//     render(<App />); // ARRANGE
+    expect(todoItem).toHaveTextContent("Hello"); // Assert
+  });
 
-//     const myElem = screen.getByText(/github/i); // ACT
+  it("should edit a todo", async () => {
+    render(<App />); // Arrange
 
-//     expect(myElem).toBeInTheDocument(); // ASSERT
-//   });
+    // Act
+    const checkbox = screen.getAllByRole("checkbox")[0] as HTMLInputElement;
+    expect(checkbox).not.toBeChecked();
+    await userEvent.click(checkbox);
 
-//   it("should have a link", () => {
-//     render(<App />); // ARRANGE
+    expect(checkbox).toBeChecked(); //Assert
+  });
 
-//     const myElem = screen.getByRole("link", {
-//       name: "Learn more",
-//     }); // ACT
+  it("should delete a todo", async () => {
+    render(<App />); // Arrange
 
-//     expect(myElem).toBeInTheDocument(); // ASSERT
-//   });
-// });
+    const todoItem = screen.queryByText("Write Code 💻");
+    expect(todoItem).toBeInTheDocument(); // Assert
+
+    //Act
+    const deleteButton = screen.getAllByTestId("delete-button")[0];
+    await userEvent.click(deleteButton);
+
+    expect(todoItem).not.toBeInTheDocument(); // Assert
+  });
+});

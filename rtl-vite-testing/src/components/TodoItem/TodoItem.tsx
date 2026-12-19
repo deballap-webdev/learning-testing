@@ -1,5 +1,4 @@
 import { FaTrash } from "react-icons/fa";
-import type { ChangeEvent, MouseEvent } from "react";
 // import updateTodo from "@/lib/updateTodo"
 // import deleteTodo from "@/lib/deleteTodo"
 import type { Todo } from "../../types/Todo";
@@ -10,7 +9,7 @@ type Props = {
 };
 
 export default function TodoItem({ todo, setTodos }: Props) {
-  const handleChange = async (e: ChangeEvent<HTMLInputElement>) => {
+  const handleChange = async () => {
     //const updatedTodo = await updateTodo(todo)
     setTodos((prevTodos) => [
       ...prevTodos.filter((prev) => prev.id !== todo.id),
@@ -18,7 +17,7 @@ export default function TodoItem({ todo, setTodos }: Props) {
     ]);
   };
 
-  const handleDelete = async (e: MouseEvent<HTMLButtonElement>) => {
+  const handleDelete = async () => {
     //await deleteTodo(todo)
     setTodos((prev) => [...prev.filter((td) => td.id !== todo.id)]);
   };
@@ -39,7 +38,7 @@ export default function TodoItem({ todo, setTodos }: Props) {
           id={todo.id.toString()}
           name="completed"
           onChange={handleChange}
-          className="min-w-[2rem] min-h-[2rem]"
+          className="min-w-8 min-h-8"
         />
 
         <button
