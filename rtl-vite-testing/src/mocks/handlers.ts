@@ -51,7 +51,7 @@ export const handlers = [
     );
   }),
 
-  http.put("/todos/:id", async ({ request }) => {
+  http.put("/todo/:id", async ({ request }) => {
     const { id, userId, title, completed } = (await request.json()) as Todo;
 
     return HttpResponse.json(

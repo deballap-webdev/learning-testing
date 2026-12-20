@@ -19,6 +19,7 @@ describe("postTodo lib function", () => {
         new HttpResponse({ status: 400 });
       }),
     );
+
     try {
       await postTodo("write tests");
     } catch (e) {
