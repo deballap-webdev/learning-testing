@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import type { Todo } from "../../types/Todo";
+import postTodo from "../../lib/postTodo/postTodo";
 
 type Props = {
   setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
@@ -13,13 +14,16 @@ export default function AddItemForm({ setTodos }: Props) {
 
     if (!item) return;
 
-    setTodos((prev) => {
-      const highestId = [...prev].sort((a, b) => b.id - a.id)[0].id;
-      return [
-        ...prev,
-        { userId: 1, title: item, completed: false, id: highestId + 1 },
-      ];
-    });
+    try {
+      const savedTodo = await postTodo(item);
+
+      if (savedTodo)
+        setTodos((prev) => {
+          return [...prev, savedTodo];
+        });
+    } catch (err) {
+      console.log(err);
+    }
 
     setItem("");
   };

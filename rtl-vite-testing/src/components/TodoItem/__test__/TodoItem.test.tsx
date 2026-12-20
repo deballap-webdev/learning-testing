@@ -41,9 +41,20 @@ describe("AddTodo", () => {
   describe("Behaviour", () => {
     it("should call setTodos when checkbox clicked", async () => {
       render(<TodoItem todo={mockTodo} setTodos={mockSetTodos} />); //ARRANGE
+
       //ACT
       const checkbox = screen.getByRole("checkbox");
       await userEvent.click(checkbox);
+
+      expect(mockSetTodos).toHaveBeenCalled(); // ASSERT
+    });
+
+    it("should call setTodos when button clicked", async () => {
+      render(<TodoItem todo={mockTodo} setTodos={mockSetTodos} />); //ARRANGE
+
+      //ACT
+      const button = screen.getByRole("button");
+      await userEvent.click(button);
 
       expect(mockSetTodos).toHaveBeenCalled(); // ASSERT
     });

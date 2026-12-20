@@ -1,6 +1,6 @@
 import { FaTrash } from "react-icons/fa";
-// import updateTodo from "@/lib/updateTodo"
-// import deleteTodo from "@/lib/deleteTodo"
+import updateTodo from "../../lib/updateTodo/updateTodo";
+import deleteTodo from "../../lib/deleteTodo/deleteTodo";
 import type { Todo } from "../../types/Todo";
 
 type Props = {
@@ -10,16 +10,24 @@ type Props = {
 
 export default function TodoItem({ todo, setTodos }: Props) {
   const handleChange = async () => {
-    //const updatedTodo = await updateTodo(todo)
-    setTodos((prevTodos) => [
-      ...prevTodos.filter((prev) => prev.id !== todo.id),
-      { ...todo, completed: !todo.completed },
-    ]);
+    try {
+      const updatedTodo = await updateTodo(todo);
+      setTodos((prevTodos) => [
+        ...prevTodos.filter((prev) => prev.id !== updatedTodo.id),
+        updatedTodo,
+      ]);
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   const handleDelete = async () => {
-    //await deleteTodo(todo)
-    setTodos((prev) => [...prev.filter((td) => td.id !== todo.id)]);
+    try {
+      const id = await deleteTodo(todo);
+      setTodos((prev) => [...prev.filter((td) => td.id !== id)]);
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   return (
